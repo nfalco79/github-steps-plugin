@@ -35,6 +35,8 @@ import org.kohsuke.stapler.QueryParameter;
 import com.cloudbees.plugins.credentials.CredentialsProvider;
 import com.cloudbees.plugins.credentials.common.StandardUsernamePasswordCredentials;
 
+import io.github.nfalco79.jenkins.plugins.github.steps.dto.GHCommitDetail;
+
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.Extension;
@@ -103,7 +105,7 @@ public class GHCommitsStep extends Step {
         this.prId = prId;
     }
 
-    private static class GHCommitsStepExecution extends SynchronousStepExecution<List<GHPullRequestCommitDetail>> {
+    private static class GHCommitsStepExecution extends SynchronousStepExecution<List<GHCommitDetail>> {
         private static final long serialVersionUID = 1L;
         private final transient GHCommitsStep step;
 
@@ -113,7 +115,7 @@ public class GHCommitsStep extends Step {
         }
 
         @Override
-        protected List<GHPullRequestCommitDetail> run() throws Exception {
+        protected List<GHCommitDetail> run() throws Exception {
             if (step.prId == null) {
                 // generic commit not yet supported
                 throw new Failure(Messages.Steps_requiredParameter("Pull request identifier"));
@@ -140,9 +142,9 @@ public class GHCommitsStep extends Step {
             GHRepository repository = gitHub.getRepository(step.owner + "/" + step.repository);
             GHPullRequest pr = repository.getPullRequest(step.prId);
 
-            List<GHPullRequestCommitDetail> result = new ArrayList<>();
+            List<GHCommitDetail> result = new ArrayList<>();
             for (GHPullRequestCommitDetail commit : pr.listCommits()) {
-                result.add(commit);
+                result.add(new GHCommitDetail(commit));
             }
             return result;
         }

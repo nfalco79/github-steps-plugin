@@ -15,5 +15,11 @@
  - under the License.
  -->
 <div>
-    Returns details about commits of repositories in GitHub. 
+    Returns a serializable snapshot of the commits in a pull request.
+    In the sandbox, each entry exposes <code>sha</code>, <code>parents</code>,
+    <code>commit.message</code>, <code>commit.author.name</code> and
+    <code>commit.author.email</code>. Other DTO accessors require script approval.
+    The returned objects are snapshots, not live GitHub API objects.
+    For example, use <code>commits[0].sha</code> or <code>commits[0].commit.author.name</code>.
+    Entries are no longer instances of <code>GHPullRequestCommitDetail</code>.
 </div>

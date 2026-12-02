@@ -20,7 +20,6 @@ import org.jenkinsci.plugins.workflow.steps.Step;
 import org.jenkinsci.plugins.workflow.steps.StepContext;
 import org.jenkinsci.plugins.workflow.steps.StepExecution;
 import org.jenkinsci.plugins.workflow.steps.SynchronousStepExecution;
-import org.kohsuke.github.GHPullRequest;
 import org.kohsuke.github.GHRepository;
 import org.kohsuke.github.GitHub;
 import org.kohsuke.github.GitHubBuilder;
@@ -30,6 +29,8 @@ import org.kohsuke.stapler.QueryParameter;
 
 import com.cloudbees.plugins.credentials.CredentialsProvider;
 import com.cloudbees.plugins.credentials.common.StandardUsernamePasswordCredentials;
+
+import io.github.nfalco79.jenkins.plugins.github.steps.dto.GHPullRequestDetail;
 
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.NonNull;
@@ -98,7 +99,7 @@ public class GHPullRequestStep extends Step {
         return new GHPullRequestStepExecution(this, context);
     }
 
-    private static class GHPullRequestStepExecution extends SynchronousStepExecution<GHPullRequest> {
+    private static class GHPullRequestStepExecution extends SynchronousStepExecution<GHPullRequestDetail> {
         private static final long serialVersionUID = 1L;
         private final transient GHPullRequestStep step;
 
@@ -108,7 +109,7 @@ public class GHPullRequestStep extends Step {
         }
 
         @Override
-        protected GHPullRequest run() throws Exception {
+        protected GHPullRequestDetail run() throws Exception {
             String token = null;
             if (step.credentialsId != null) {
                 Run<?, ?> run = getContext().get(Run.class);
@@ -128,7 +129,7 @@ public class GHPullRequestStep extends Step {
                     .build();
 
             GHRepository repository = gitHub.getRepository(step.owner + "/" + step.repository);
-            return repository.getPullRequest(step.prId);
+            return new GHPullRequestDetail(repository.getPullRequest(step.prId));
         }
     }
 

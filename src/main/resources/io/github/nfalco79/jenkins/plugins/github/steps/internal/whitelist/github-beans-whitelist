@@ -1,19 +1,11 @@
-method org.kohsuke.github.GHPullRequest getCommits
-method org.kohsuke.github.GHPullRequest listCommits
-method org.kohsuke.github.GHPullRequest isDraft
-method org.kohsuke.github.GHPullRequest getRequestedReviewers
-method org.kohsuke.github.GHPullRequest getBase
-method org.kohsuke.github.GHPullRequest getHead
+method io.github.nfalco79.jenkins.plugins.github.steps.dto.GHCommitDetail getParents
+method io.github.nfalco79.jenkins.plugins.github.steps.dto.GHCommitDetail getCommit
+method io.github.nfalco79.jenkins.plugins.github.steps.dto.GHCommitDetail getSha
 
-method org.kohsuke.github.GHPullRequestCommitDetail getParents
-method org.kohsuke.github.GHPullRequestCommitDetail getCommit
-method org.kohsuke.github.GHPullRequestCommitDetail getUrl
-method org.kohsuke.github.GHPullRequestCommitDetail getSha
+method io.github.nfalco79.jenkins.plugins.github.steps.dto.GHCommitDetail$Commit getAuthor
+method io.github.nfalco79.jenkins.plugins.github.steps.dto.GHCommitDetail$Commit getMessage
 
-method org.kohsuke.github.GHPullRequestCommitDetail$Commit getAuthor
-method org.kohsuke.github.GHPullRequestCommitDetail$Commit getMessage
+method io.github.nfalco79.jenkins.plugins.github.steps.dto.GHCommitDetail$User getEmail
+method io.github.nfalco79.jenkins.plugins.github.steps.dto.GHCommitDetail$User getName
 
-method org.kohsuke.github.GitUser getDate
-method org.kohsuke.github.GitUser getEmail
-method org.kohsuke.github.GitUser getName
-method org.kohsuke.github.GitUser getUsername
+method io.github.nfalco79.jenkins.plugins.github.steps.dto.GHPullRequestDetail getRequestedReviewers

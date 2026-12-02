@@ -15,5 +15,10 @@
  - under the License.
  -->
 <div>
-    Returns details about pull requests of repositories in GitHub. 
+    Returns a serializable snapshot of a pull request, including its branches, reviewers,
+    labels and commits. In the sandbox, <code>pr.requestedReviewers</code> is available
+    without script approval; other DTO accessors require approval.
+    Commit details are fetched when the step runs.
+    The result is not a live <code>GHPullRequest</code>: mutations and GitHub API
+    methods are not available, and <code>listCommits()</code> returns a list.
 </div>
